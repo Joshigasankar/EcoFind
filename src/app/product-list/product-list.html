@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <h4 class="text-center mb-3">Product List</h4>
+
+  <div *ngIf="products.length === 0" class="alert alert-warning text-center">
+    No products available.
+  </div>
+
+  
+  <div class="row" *ngIf="products.length > 0">
+    <div class="col-md-4 mb-4" *ngFor="let product of products">
+      <div
+        class="card h-100 shadow"
+        [ngClass]="{
+          'border-success': product.inStock,
+          'border-danger': !product.inStock
+        }"
+        [ngStyle]="{
+          backgroundColor: product.inStock ? '#e8f5e9' : '#ffebee'
+        }"
+      >
+        <div class="card-body">
+          <h5 class="card-title">{{ product.title }}</h5>
+          <p class="card-text">Price: ₹{{ product.price }}</p>
+
+          <div [ngSwitch]="product.category">
+            <span *ngSwitchCase="'Books'">📘 Books</span>
+            <span *ngSwitchCase="'Clothing'">👕 Clothing</span>
+            <span *ngSwitchCase="'Electronics'">💻 Electronics</span>
+            <span *ngSwitchDefault>📦 Other</span>
+          </div>
+
+          <p class="mt-2">
+            Status:
+            <span [ngClass]="{ 'text-success': product.inStock, 'text-danger': !product.inStock }">
+              {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

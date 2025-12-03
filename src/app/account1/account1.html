@@ -1,0 +1,15 @@
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center bg-light border-bottom px-4 py-3">
+  <h3 class="text-primary m-0">EcoFind</h3>
+  <app-account></app-account>
+</div>
+
+<!-- Body -->
+<div class="row m-0" style="min-height: 90vh;">
+  <div class="col-md-3 bg-white border-end p-3">
+    <app-sidebar></app-sidebar>
+  </div>
+  <div class="col-md-9 p-4">
+    <router-outlet></router-outlet> <!-- Page content here -->
+  </div>
+</div>

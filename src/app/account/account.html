@@ -1,0 +1,10 @@
+<div class="text-end">
+  <div *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div *ngIf="!isLoading && user">
+    <span class="fw-bold">{{ user.fullName || (user.first_name + ' ' + (user.last_name || '')) }}</span><br />
+    <small class="text-muted">{{ user.email }}</small>
+  </div>
+  <div *ngIf="errorMessage" class="text-danger small">{{ errorMessage }}</div>
+</div>

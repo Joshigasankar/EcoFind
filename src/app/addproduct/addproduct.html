@@ -1,0 +1,52 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h3 class="text-center text-success mb-4">Add New Product</h3>
+
+    <form>
+      <div class="mb-3">
+        <label>Product Title</label>
+        <input type="text" class="form-control" [(ngModel)]="product.title" name="title">
+      </div>
+
+      <div class="mb-3">
+        <label>Description</label>
+        <textarea class="form-control" [(ngModel)]="product.description" name="description"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label>Category</label>
+        <select class="form-select" [(ngModel)]="product.category" name="category">
+          <option value="Books">Books</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label>Price (₹)</label>
+        <input type="number" class="form-control" [(ngModel)]="product.price" name="price">
+      </div>
+
+      <div class="mb-3">
+        <label>Image URL</label>
+        <input type="text" class="form-control" [(ngModel)]="product.imageUrl" name="imageUrl">
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="alert alert-danger mb-3">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="successMessage" class="alert alert-success mb-3">
+        {{ successMessage }}
+      </div>
+
+      <button class="btn btn-success w-100" type="button" (click)="submitProduct()" [disabled]="isLoading">
+        <span *ngIf="isLoading">Adding Product...</span>
+        <span *ngIf="!isLoading">Submit Product</span>
+      </button>
+    </form>
+  </div>
+</div>
